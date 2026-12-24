@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{post.title}}</title>
+</head>
+<body>
+    <h1>{{post.title}}</h1>
+    <p>{{post.created_at}}</p>
+    <p>{{post.body}}</p>
+<h2>Comments</h2>
+{% for comment in comments %}
+    <p>{{comment.name}}: {{comment.body}}</p>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+<h3>Add a comment</h3>
+<form method="post">
+    {% csrf_token %}
+    <p>Name: {{form.name}}</p>
+    <p>Comment: {{form.body}}</p>
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
